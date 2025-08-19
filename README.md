@@ -247,18 +247,6 @@ Install dependencies and start the dev server:
 pnpm install
 pnpm dev
 
-# npm
-npm install
-npm run dev
-
-# yarn
-yarn install
-yarn dev
-
-# bun
-bun install
-bun run dev
-```
 
 Build and preview production:
 
