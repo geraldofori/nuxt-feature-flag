@@ -229,32 +229,12 @@ const canSeeNewReport = getIsFlagEnabled("NewReport");
 
 ---
 
-### Configuration Notes
-
-- `nuxt.config.ts`
-  - `srcDir: 'app'`
-  - `imports: { dirs: ['utils'] }` enables `#imports` for `app/utils/*` (e.g. `FLAGS_CONFIG`, `getUser`)
-- `tsconfig.json`
-  - Path aliases: `~/*` and `@/*` → `./app/*` for clean imports
-
-If you prefer explicit imports instead of auto-imports, import directly from `~/utils/*`.
-
----
-
 ### Server- vs Client-side
 
 - This example reads `user` from a local utility. In a real app:
   - On server: read from session/auth and pass user to client
   - On client: hydrate from state or fetch securely
 - Always enforce authorization on the server; feature flags should not be your only security.
-
----
-
-### Testing Suggestions
-
-- Unit test `enabled` rules with mock users
-- Test rollout edges by stubbing emails to hit thresholds (e.g. boundary at 50%)
-- Snapshot test UI gating under different permissions/roles
 
 ---
 
